@@ -82,3 +82,9 @@ npm run dev
 ```
 
 La interfaz utiliza API_URL para comunicarse con la API. Por defecto utiliza http://localhost:4000. Docker Compose configura la dirección interna del servicio.
+
+## Verificación de la instalación
+
+Se confirmó desde el equipo del usuario que los servicios iniciaron correctamente y que la migración de validaciones se aplicó en PostgreSQL. El usuario también confirmó el funcionamiento de las consultas.
+
+La revisión visual detallada en escritorio y móvil y el acceso con visibilidad por rol siguen pendientes.
