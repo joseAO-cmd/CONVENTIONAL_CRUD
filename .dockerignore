@@ -1,0 +1,12 @@
+.git
+.sdk11
+.sdk11.zip
+.dotnet-local
+.nuget-local
+.tools
+.restore-diagnostics.txt
+**/bin
+**/obj
+**/node_modules
+**/.next
+.env
