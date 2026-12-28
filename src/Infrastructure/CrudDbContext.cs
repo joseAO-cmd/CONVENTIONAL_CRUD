@@ -22,7 +22,11 @@ public sealed class CrudDbContext(DbContextOptions<CrudDbContext> options) : DbC
         });
         modelBuilder.Entity<House>(e =>
         {
-            e.ToTable("Houses");
+            e.ToTable("Houses", t =>
+            {
+                t.HasCheckConstraint("CK_Houses_Name", "length(trim(\"Name\")) > 0");
+                t.HasCheckConstraint("CK_Houses_Address", "length(trim(\"Address\")) > 0");
+            });
             e.HasKey(x => x.Id);
             e.Property(x => x.Id).HasColumnType("uuid").ValueGeneratedNever();
             e.Property(x => x.Name).HasMaxLength(160).IsRequired();
@@ -31,7 +35,12 @@ public sealed class CrudDbContext(DbContextOptions<CrudDbContext> options) : DbC
         });
         modelBuilder.Entity<HousePart>(e =>
         {
-            e.ToTable("HouseParts");
+            e.ToTable("HouseParts", t =>
+            {
+                t.HasCheckConstraint("CK_HouseParts_Name", "length(trim(\"Name\")) > 0");
+                t.HasCheckConstraint("CK_HouseParts_Location", "length(trim(\"Location\")) > 0");
+                t.HasCheckConstraint("CK_HouseParts_Size", "\"Size\" > 0");
+            });
             e.HasKey(x => x.Id);
             e.Property(x => x.Id).HasColumnType("uuid").ValueGeneratedNever();
             e.Property(x => x.Name).HasMaxLength(160).IsRequired();

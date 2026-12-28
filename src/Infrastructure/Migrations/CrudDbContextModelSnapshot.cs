@@ -49,7 +49,12 @@ partial class CrudDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("UserId");
 
-                b.ToTable("Houses");
+                b.ToTable("Houses", t =>
+                    {
+                        t.HasCheckConstraint("CK_Houses_Address", "length(trim(\"Address\")) > 0");
+
+                        t.HasCheckConstraint("CK_Houses_Name", "length(trim(\"Name\")) > 0");
+                    });
             });
 
         modelBuilder.Entity("Crud.Domain.HousePart", b =>
@@ -78,7 +83,14 @@ partial class CrudDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("HouseId");
 
-                b.ToTable("HouseParts");
+                b.ToTable("HouseParts", t =>
+                    {
+                        t.HasCheckConstraint("CK_HouseParts_Location", "length(trim(\"Location\")) > 0");
+
+                        t.HasCheckConstraint("CK_HouseParts_Name", "length(trim(\"Name\")) > 0");
+
+                        t.HasCheckConstraint("CK_HouseParts_Size", "\"Size\" > 0");
+                    });
             });
 
         modelBuilder.Entity("Crud.Domain.User", b =>
