@@ -33,3 +33,31 @@ button { min-height: 44px; padding: 8px 16px; cursor: pointer; }
   nav { display: flex; flex-wrap: wrap; }
   header, footer { padding: 12px 16px; flex-wrap: wrap; }
 }
+.form { display: grid; gap: 18px; max-width: 680px; margin-bottom: 16px; }
+label { display: grid; gap: 6px; font-weight: 600; }
+input, select { min-height: 44px; width: 100%; border: 1px solid #94aaa7; border-radius: 8px; background: white; color: #173c39; padding: 9px 12px; font: inherit; }
+input:focus-visible, select:focus-visible { outline: 3px solid #0369a1; outline-offset: 2px; }
+button { border: 1px solid var(--primary); border-radius: 8px; background: var(--primary); color: white; font: inherit; font-weight: 600; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.form button { justify-self: start; }
+button.secondary { background: white; color: var(--ink); border-color: var(--line); }
+button.danger { color: #9f1239; border-color: #fda4af; background: white; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.record { margin: 12px 0; }
+.parts { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
+.part { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.muted { color: var(--muted); }
+.notice { background: #ecfdf5; color: #115e59; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; margin: 12px 0; }
+.notice[role="alert"] { color: #9f1239; background: #fff1f2; border-color: #fda4af; }
+.pagination { margin-top: 20px; }
+.filters, .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; margin-bottom: 20px; }
+.charts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.barRow { display: grid; gap: 4px; margin-top: 14px; overflow-wrap: anywhere; }
+.track { height: 12px; background: #dcecea; border-radius: 6px; overflow: hidden; }
+.bar { height: 100%; background: var(--primary); border-radius: 6px; }
+h3 { margin: 12px 0 6px; }
+@media (max-width: 760px) {
+  .panel { padding: 16px; }
+  .workspace main { padding: 20px 16px; }
+  .actions button { flex-grow: 1; }
+}

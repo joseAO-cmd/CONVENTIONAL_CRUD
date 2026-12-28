@@ -9,9 +9,9 @@ export function Shell({ children, current }: { children: React.ReactNode; curren
       )}</nav>
     </aside>
     <div className="workspace">
-      <header><span>Panel de gestión</span><span className="session">Sesión</span></header>
+      <header><span>Panel de gestión</span><span className="session">Sesión sin integrar</span></header>
       <main>{children}</main>
-      <footer><span>Copyright @JoseAlvarado</span><Link href="/login">Cerrar sesión</Link></footer>
+      <footer><span>Copyright @JoseAlvarado</span><Link href="/login">Acceso</Link></footer>
     </div>
   </div>;
 }
